@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>BILLING BY MUK</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8ef;--brand:#172554;--accent:#2563eb;--good:#15803d;--danger:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#111827;color:#fff;padding:17px 16px 14px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0002}
+.head{max-width:850px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;letter-spacing:.4px;font-size:18px}.sub{font-size:11px;color:#cbd5e1}
+main{max-width:850px;margin:0 auto;padding:14px 12px 90px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 12px;position:sticky;top:63px;background:var(--bg);z-index:4}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;white-space:nowrap;font-weight:650;color:#475569}.tab.active{background:#172554;color:#fff;border-color:#172554}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #0f172a08}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 10px}.muted{color:var(--muted);font-size:12px}
+label{display:block;font-size:12px;font-weight:700;color:#536075;margin:0 0 5px}
+input,select,textarea{width:100%;border:1px solid #d8dee8;border-radius:10px;padding:11px 10px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #bfdbfe;border-color:#60a5fa}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.field{margin-bottom:11px}.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:750;font-size:14px;background:#e8edf5;color:#172033;cursor:pointer}
+.btn.primary{background:#1d4ed8;color:#fff}.btn.dark{background:#111827;color:#fff}.btn.green{background:#15803d;color:#fff}.btn.red{background:#fee2e2;color:#991b1b}.btn.small{padding:7px 10px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.totalbox{display:flex;align-items:center;justify-content:space-between;background:#eff6ff;border:1px solid #bfdbfe;padding:14px;border-radius:13px;margin:12px 0}.amount{font-size:25px;font-weight:850;color:#1d4ed8}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:#64748b;font-size:11px;text-transform:uppercase}td:last-child,th:last-child{text-align:right}.empty{text-align:center;padding:18px;color:#94a3b8}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:13px}.stat b{display:block;font-size:20px;margin-top:4px}
+.itemrow{display:grid;grid-template-columns:1.4fr .65fr .8fr auto;gap:7px;align-items:end}.itemrow .field{margin:0}.hint{font-size:11px;color:#64748b;margin-top:7px}
+.logo-preview{width:62px;height:62px;object-fit:contain;border:1px dashed #cbd5e1;border-radius:10px;padding:4px}
+.receipt-preview{background:#fff;border:1px dashed #94a3b8;border-radius:8px;padding:12px;max-width:320px;margin:auto;font:12px/1.35 monospace;color:#000}
+.receipt-preview .center{text-align:center}.receipt-preview hr{border:0;border-top:1px dashed #555}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px 12px;text-align:center;color:#64748b;font-size:11px}
+@media(min-width:650px){.statgrid{grid-template-columns:repeat(4,1fr)}.row.four{grid-template-columns:repeat(4,1fr)}}
+@media print{
+ @page{size:80mm auto;margin:0}
+ html,body{background:#fff!important;margin:0!important;padding:0!important;width:80mm!important}
+ header,main,footer{display:none!important}
+ body.printing #printArea{display:block!important;visibility:visible!important}
+ #printArea{display:block!important;width:74mm!important;max-width:74mm!important;margin:0 auto!important;padding:2mm!important;box-sizing:border-box;color:#000;font:11px/1.25 monospace;break-inside:avoid;page-break-inside:avoid}
+ #printArea h2{font: bold 16px monospace;text-align:center;margin:2px 0}
+ #printArea .center{text-align:center}#printArea table{font:10px monospace;width:100%;border-collapse:collapse}
+ #printArea th,#printArea td{padding:3px 1px;border-bottom:1px dashed #777;color:#000}
+ #printArea th{text-transform:none}#printArea td:last-child,#printArea th:last-child{text-align:right}
+ #printArea hr{border:0;border-top:1px dashed #000}
+}
+#printArea{display:none}
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="brand">BILLING BY MUK</div><div class="sub">80mm Thermal Billing • Multiple Businesses</div></div><div class="sub" id="todayLabel"></div></div></header>
+<main>
+<nav class="tabs no-print">
+<button class="tab active" data-tab="billing">New Bill</button><button class="tab" data-tab="history">Bills</button><button class="tab" data-tab="expenses">Expenses</button><button class="tab" data-tab="reports">Reports</button><button class="tab" data-tab="settings">Settings</button><button class="tab" data-tab="admin">Admin</button>
+</nav>
+
+<section class="panel active" id="billing">
+<div class="card">
+<h2>Create New Bill</h2>
+<div class="row">
+<div class="field"><label>Business / Shop</label><select id="businessSelect"></select></div>
+<div class="field"><label>Employee Number</label><input id="employeeNo" type="number" min="1" inputmode="numeric" placeholder="e.g. 1"><div class="hint" id="employeeLookup">Employee name will appear here</div><input id="employee" type="hidden"></div>
+</div>
+<div class="divider"></div>
+<h3>Add Item</h3>
+<div class="row"><div class="field"><label>Item Number</label><input id="itemNo" type="number" min="1" inputmode="numeric" placeholder="e.g. 1"></div><div class="field"><label>Item Name (auto)</label><input id="itemName" placeholder="Number enter karein" autocomplete="off" readonly></div></div>
+<div class="three">
+<div class="field"><label>Quantity</label><input id="qty" type="number" min="0.01" step="any" value="1"></div>
+<div class="field"><label>Rate (₹)</label><input id="rate" type="number" min="0" step="0.01" placeholder="0.00"></div>
+<div class="field"><label>Amount (₹)</label><input id="lineTotal" value="0.00" readonly></div>
+</div>
+<div class="actions"><button class="btn primary" id="addItem">Add Item ↵</button><button class="btn" id="clearItem">Clear</button></div>
+<div class="hint">Item name, quantity aur rate bhar kar Enter ya Add Item dabayein. Agle item ke liye form ready ho jayega.</div>
+</div>
+<div class="card">
+<h3>Bill Items</h3>
+<div style="overflow:auto"><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th><th></th></tr></thead><tbody id="billRows"><tr><td colspan="5" class="empty">Abhi koi item add nahi hua</td></tr></tbody></table></div>
+<div class="totalbox"><div><div class="muted">BILL GRAND TOTAL</div><div class="muted" id="itemCount">0 items</div></div><div class="amount" id="grandTotal">₹0.00</div></div>
+<div class="row">
+<div class="field"><label>Discount (₹)</label><input id="discount" type="number" min="0" value="0"></div>
+<div class="field"><label>Final Total (₹)</label><input id="finalTotal" readonly value="0.00"></div>
+</div>
+<div class="field"><label>Payment Mode</label><select id="payment"><option>Cash</option><option>UPI</option><option>Card</option><option>Credit</option></select></div>
+<div class="actions"><button class="btn green" id="savePrint">Save & Print Bill</button><button class="btn dark" id="saveBill">Save Bill</button><button class="btn red" id="resetBill">Clear Bill</button></div>
+</div>
+</section>
+
+<section class="panel" id="history">
+<div class="card"><h2>Bill History</h2><div class="row"><div class="field"><label>Search bill / customer</label><input id="billSearch" placeholder="Search..."></div><div class="field"><label>Filter date</label><input id="billDateFilter" type="date"></div></div><div id="billHistory"></div></div>
+</section>
+
+<section class="panel" id="expenses">
+<div class="card"><h2>Add Expense</h2>
+<div class="row"><div class="field"><label>Expense Name</label><input id="expenseName" placeholder="e.g. Transport, Tea"></div><div class="field"><label>Amount (₹)</label><input id="expenseAmount" type="number" min="0" placeholder="0"></div></div>
+<div class="row"><div class="field"><label>Business</label><select id="expenseBusiness"></select></div><div class="field"><label>Date</label><input id="expenseDate" type="date"></div></div>
+<div class="field"><label>Note (optional)</label><input id="expenseNote" placeholder="Details"></div><button class="btn primary" id="addExpense">Save Expense</button>
+</div>
+<div class="card"><h3>Expense History</h3><div id="expenseHistory"></div></div>
+</section>
+
+<section class="panel" id="reports">
+<div class="card"><h2>Business Reports</h2><div class="field"><label>Report Period</label><select id="reportPeriod"><option value="today">Today</option><option value="month">This Month</option><option value="all">All Time</option></select></div>
+<div class="statgrid">
+<div class="stat"><span class="muted">Sales</span><b id="rSales">₹0</b></div><div class="stat"><span class="muted">Expenses</span><b id="rExpenses">₹0</b></div><div class="stat"><span class="muted">Net (Sales - Expenses)</span><b id="rNet">₹0</b></div><div class="stat"><span class="muted">Bills</span><b id="rBills">0</b></div>
+</div><p class="hint">Net yahan Sales minus recorded Expenses hai; item purchase cost add hone ke baad hi actual profit niklega.</p></div>
+<div class="card"><h3>Business-wise Sales</h3><div id="businessReport"></div></div>
+</section>
+
+<section class="panel" id="settings">
+<div class="card"><h2>Receipt & Business Settings</h2>
+<div class="field"><label>Receipt par Business Name</label><input id="shopName" value="BILLING BY MUK"></div>
+<div class="field"><label>Address / Phone / GSTIN (optional)</label><textarea id="shopDetails" rows="3" placeholder="Address&#10;Phone&#10;GSTIN"></textarea></div>
+<div class="field"><label>Logo Upload</label><input type="file" id="logoFile" accept="image/*"></div><img id="logoPreview" class="logo-preview" alt="Logo preview">
+<div class="field" style="margin-top:12px"><label>Receipt Footer / Custom Message</label><textarea id="receiptFooter" rows="2" placeholder="Thank you! Visit again."></textarea></div>
+<div class="actions"><button class="btn primary" id="saveSettings">Save Receipt Settings</button><button class="btn" id="previewReceipt">Preview Receipt</button></div>
+</div>
+<div class="card"><h3>Multiple Businesses</h3><div class="field"><label>Add Business / Shop Name</label><input id="newBusiness" placeholder="Enter another business name"></div><button class="btn primary" id="addBusiness">Add Business</button><div id="businessList" style="margin-top:12px"></div></div>
+
+<div class="card" id="cloudCard">
+<h3>☁️ Cloud Backup & PC-Mobile Sync</h3>
+<p class="hint">Same email aur password se PC aur mobile dono par login karein. Data automatically online save aur sync hoga.</p>
+<div class="field"><label>Email</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="your@email.com"></div>
+<div class="field"><label>Password</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
+<div class="actions"><button class="btn primary" id="cloudRegister">Create Account</button><button class="btn" id="cloudLogin">Login & Sync</button><button class="btn red" id="cloudLogout" style="display:none">Logout</button></div>
+<p class="hint" id="cloudStatus">Cloud not connected. Login karne ke baad cloud sync shuru hoga.</p>
+</div>
+
+<div class="card"><h3>Data Backup</h3><div class="actions"><button class="btn" id="exportData">Download Backup (JSON)</button><label class="btn" style="display:inline-flex;align-items:center">Restore Backup<input id="importData" type="file" accept=".json,application/json" style="display:none"></label></div><p class="hint">Local backup ke saath cloud sync bhi use karein. Browser data clear hone par cloud se restore kar sakte hain.</p></div>
+</section>
+
+<section class="panel" id="admin">
+<div class="card">
+<h2>Admin Panel</h2>
+<p class="muted">Yahan employee aur item master save, edit aur delete kar sakte hain. Billing mein sirf number enter karne par naam automatic aayega.</p>
+</div>
+<div class="card">
+<h3>Employee Master</h3>
+<div class="row">
+<div class="field"><label>Employee Number</label><input id="adminEmpNo" type="number" min="1" placeholder="e.g. 1"></div>
+<div class="field"><label>Employee Name</label><input id="adminEmpName" placeholder="e.g. Jabir"></div>
+</div>
+<div class="actions"><button class="btn primary" id="saveEmployee">Add Employee</button><button class="btn" id="clearEmployee">Clear</button></div>
+<div id="employeeMasterList" style="margin-top:12px"></div>
+</div>
+<div class="card">
+<h3>Item Master</h3>
+<div class="row">
+<div class="field"><label>Item Number</label><input id="adminItemNo" type="number" min="1" placeholder="e.g. 1"></div>
+<div class="field"><label>Item Name</label><input id="adminItemName" placeholder="e.g. Suiting fabric"></div>
+</div>
+<div class="field"><label>Default Rate (₹) (optional)</label><input id="adminItemRate" type="number" min="0" step="0.01" placeholder="Rate optional"></div>
+<div class="actions"><button class="btn primary" id="saveMasterItem">Add Item</button><button class="btn" id="clearMasterItem">Clear</button></div>
+<div id="itemMasterList" style="margin-top:12px"></div>
+</div>
+</section>
+
+</main>
+<div id="printArea"></div>
+<footer>Demo version • Data is saved on this device/browser</footer>
+<script>
+const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}), today=()=>new Date().toISOString().slice(0,10);
+let data=JSON.parse(localStorage.getItem('mukBillingData')||'null')||{bills:[],expenses:[],businesses:['Main Business'],employees:[{no:1,name:'Jabir'},{no:2,name:'Shakur'}],items:[{no:1,name:'Suiting fabric',rate:''},{no:2,name:'Shirting',rate:''}],settings:{shopName:'BILLING BY MUK',details:'',footer:'Thank you! Visit again.',logo:''}};
+data.employees=data.employees||[{no:1,name:'Jabir'},{no:2,name:'Shakur'}];data.items=data.items||[{no:1,name:'Suiting fabric',rate:''},{no:2,name:'Shirting',rate:''}];
+let cart=[], editingEmployeeNo=null, editingItemNo=null;
+function persist(){localStorage.setItem('mukBillingData',JSON.stringify(data));if(window.queueCloudSync)window.queueCloudSync();}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fillBusinesses(){['businessSelect','expenseBusiness'].forEach(id=>{let el=$(id),old=el.value;el.innerHTML=data.businesses.map(b=>`<option>${esc(b)}</option>`).join('');if(data.businesses.includes(old))el.value=old;});$('businessList').innerHTML=data.businesses.map((b,i)=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid var(--line)">${esc(b)} ${i?`<button class="btn small red" onclick="removeBusiness(${i})">Remove</button>`:''}</div>`).join('');}
+function removeBusiness(i){if(data.businesses.length<=1)return alert('Kam se kam ek business zaroori hai.');let b=data.businesses[i];if(confirm('Remove '+b+'?')){data.businesses.splice(i,1);persist();fillBusinesses();}}
+
+function lookupEmployee(){let no=Number($('employeeNo').value),emp=data.employees.find(x=>Number(x.no)===no);$('employee').value=emp?emp.name:'';$('employeeLookup').textContent=emp?'Employee: '+emp.name:(no?'Employee number not found':'Employee name will appear here');$('employeeLookup').style.color=emp?'#15803d':'#b91c1c';}
+function lookupItem(){let no=Number($('itemNo').value),it=data.items.find(x=>Number(x.no)===no);$('itemName').value=it?it.name:'';if(it&&it.rate!==''&&it.rate!=null)$('rate').value=it.rate;calcLine();$('itemName').placeholder=it?'Item selected':'Number enter karein';}
+function renderMasters(){
+ $('employeeMasterList').innerHTML=data.employees.length?'<table><thead><tr><th>No.</th><th>Employee</th><th></th></tr></thead><tbody>'+data.employees.slice().sort((a,b)=>a.no-b.no).map(e=>`<tr><td>${e.no}</td><td>${esc(e.name)}</td><td><button class="btn small" onclick="editEmployee(${e.no})">Edit</button> <button class="btn small red" onclick="deleteEmployee(${e.no})">Delete</button></td></tr>`).join('')+'</tbody></table>':'<div class="empty">No employees saved</div>';
+ $('itemMasterList').innerHTML=data.items.length?'<table><thead><tr><th>No.</th><th>Item</th><th>Default Rate</th><th></th></tr></thead><tbody>'+data.items.slice().sort((a,b)=>a.no-b.no).map(i=>`<tr><td>${i.no}</td><td>${esc(i.name)}</td><td>${i.rate===''?'—':money(i.rate)}</td><td><button class="btn small" onclick="editMasterItem(${i.no})">Edit</button> <button class="btn small red" onclick="deleteMasterItem(${i.no})">Delete</button></td></tr>`).join('')+'</tbody></table>':'<div class="empty">No items saved</div>';
+}
+function editEmployee(no){let e=data.employees.find(x=>Number(x.no)===Number(no));if(!e)return;editingEmployeeNo=e.no;$('adminEmpNo').value=e.no;$('adminEmpName').value=e.name;$('saveEmployee').textContent='Update Employee';}
+function deleteEmployee(no){if(!confirm('Delete employee number '+no+'?'))return;data.employees=data.employees.filter(x=>Number(x.no)!==Number(no));persist();renderMasters();lookupEmployee();}
+function clearEmployeeForm(){editingEmployeeNo=null;$('adminEmpNo').value='';$('adminEmpName').value='';$('saveEmployee').textContent='Add Employee';}
+function saveEmployeeMaster(){let no=Number($('adminEmpNo').value),name=$('adminEmpName').value.trim();if(!(no>0)||!name)return alert('Employee number aur name dono bharein.');let conflict=data.employees.find(x=>Number(x.no)===no&&Number(x.no)!==Number(editingEmployeeNo));if(conflict)return alert('Ye employee number pehle se use ho raha hai.');if(editingEmployeeNo!==null)data.employees=data.employees.filter(x=>Number(x.no)!==Number(editingEmployeeNo));data.employees.push({no,name});data.employees.sort((a,b)=>a.no-b.no);persist();clearEmployeeForm();renderMasters();lookupEmployee();}
+function editMasterItem(no){let i=data.items.find(x=>Number(x.no)===Number(no));if(!i)return;editingItemNo=i.no;$('adminItemNo').value=i.no;$('adminItemName').value=i.name;$('adminItemRate').value=i.rate??'';$('saveMasterItem').textContent='Update Item';}
+function deleteMasterItem(no){if(!confirm('Delete item number '+no+'?'))return;data.items=data.items.filter(x=>Number(x.no)!==Number(no));persist();renderMasters();lookupItem();}
+function clearMasterItemForm(){editingItemNo=null;$('adminItemNo').value='';$('adminItemName').value='';$('adminItemRate').value='';$('saveMasterItem').textContent='Add Item';}
+function saveItemMaster(){let no=Number($('adminItemNo').value),name=$('adminItemName').value.trim(),rate=$('adminItemRate').value.trim();if(!(no>0)||!name)return alert('Item number aur name dono bharein.');let conflict=data.items.find(x=>Number(x.no)===no&&Number(x.no)!==Number(editingItemNo));if(conflict)return alert('Ye item number pehle se use ho raha hai.');if(editingItemNo!==null)data.items=data.items.filter(x=>Number(x.no)!==Number(editingItemNo));data.items.push({no,name,rate:rate===''?'':Number(rate)});data.items.sort((a,b)=>a.no-b.no);persist();clearMasterItemForm();renderMasters();lookupItem();}
+
+function calcLine(){ $('lineTotal').value=(Math.max(0,Number($('qty').value)||0)*(Math.max(0,Number($('rate').value)||0))).toFixed(2);}
+function totals(){let sum=cart.reduce((a,x)=>a+x.qty*x.rate,0),disc=Math.max(0,Number($('discount').value)||0),fin=Math.max(0,sum-disc);$('grandTotal').textContent=money(sum);$('finalTotal').value=fin.toFixed(2);$('itemCount').textContent=cart.length+' items';}
+function renderCart(){let body=$('billRows');if(!cart.length)body.innerHTML='<tr><td colspan="5" class="empty">Abhi koi item add nahi hua</td></tr>';else body.innerHTML=cart.map((x,i)=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${money(x.rate)}</td><td>${money(x.qty*x.rate)}</td><td><button class="btn small red" onclick="removeItem(${i})">×</button></td></tr>`).join('');totals();}
+function removeItem(i){cart.splice(i,1);renderCart();}
+function addItem(){let name=$('itemName').value.trim(),qty=Number($('qty').value),rate=Number($('rate').value);if(!name)return alert('Item name likhein.');if(!(qty>0))return alert('Quantity 0 se zyada honi chahiye.');if(!(rate>=0))return alert('Valid rate likhein.');cart.push({name,qty,rate});$('itemNo').value='';$('itemName').value='';$('qty').value='1';$('rate').value='';calcLine();renderCart();$('itemNo').focus();}
+function reset(){if(cart.length&&!confirm('Current bill clear karein?'))return;cart=[];$('employee').value='';$('employeeNo').value='';$('employeeLookup').textContent='Employee name will appear here';$('discount').value='0';$('payment').value='Cash';$('itemNo').value='';$('itemName').value='';$('qty').value='1';$('rate').value='';renderCart();}
+function receiptHTML(b){let s=data.settings,logo=s.logo?`<img src="${s.logo}" style="max-width:55px;max-height:55px;display:block;margin:0 auto 5px">`:'';return `<div class="center">${logo}<h2>${esc(s.shopName||'BILLING BY MUK')}</h2>${esc(s.details||'').replace(/\n/g,'<br>')}<hr><div>Bill: ${esc(b.id)}<br>Date: ${esc(b.date)} ${esc(b.time||'')}<br>Business: ${esc(b.business)}<br>Employee: ${esc(b.employee||'-')}</div></div><hr><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr></thead><tbody>${b.items.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${Number(x.rate).toFixed(2)}</td><td>${(x.qty*x.rate).toFixed(2)}</td></tr>`).join('')}</tbody></table><hr><div style="text-align:right">Subtotal: ${money(b.subtotal)}<br>Discount: ${money(b.discount)}<br><b>GRAND TOTAL: ${money(b.total)}</b></div><hr><div style="text-align:right">Payment Mode: ${esc(b.payment)}</div><hr><div class="center">${esc(s.footer||'')}</div>`;}
+function saveBill(print){if(!cart.length)return alert('Pehle bill mein item add karein.');let subtotal=cart.reduce((a,x)=>a+x.qty*x.rate,0),discount=Math.max(0,Number($('discount').value)||0);let d=new Date(),bill={id:'MUK-'+d.getTime().toString().slice(-8),date:today(),time:d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),business:$('businessSelect').value,employee:$('employee').value.trim(),payment:$('payment').value,items:cart.map(x=>({...x})),subtotal,discount,total:Math.max(0,subtotal-discount)};data.bills.unshift(bill);persist();if(print){printBill(bill);reset();}else{alert('Bill save ho gaya: '+bill.id);reset();}renderHistory();renderReports();}
+function printBill(b){$('printArea').innerHTML=receiptHTML(b);document.body.classList.add('printing');window.print();document.body.classList.remove('printing');}
+function renderHistory(){let q=($('billSearch').value||'').toLowerCase(),dt=$('billDateFilter').value;let arr=data.bills.filter(b=>(!dt||b.date===dt)&&(!q||[b.id,b.employee,b.business].join(' ').toLowerCase().includes(q)));$('billHistory').innerHTML=arr.length?`<div style="overflow:auto"><table><thead><tr><th>Bill / Date</th><th>Business</th><th>Total</th><th></th></tr></thead><tbody>${arr.map(b=>`<tr><td><b>${esc(b.id)}</b><br><span class="muted">${b.date}</span></td><td>${esc(b.business)}</td><td>${money(b.total)}</td><td><button class="btn small" onclick="reprint('${b.id}')">Print</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No bills found</div>';}
+function reprint(id){let b=data.bills.find(x=>x.id===id);if(b)printBill(b);}
+function addExpense(){let name=$('expenseName').value.trim(),amount=Number($('expenseAmount').value);if(!name||!(amount>0))return alert('Expense name aur valid amount dalein.');data.expenses.unshift({id:'EXP-'+Date.now(),name,amount,business:$('expenseBusiness').value,date:$('expenseDate').value||today(),note:$('expenseNote').value.trim()});persist();$('expenseName').value='';$('expenseAmount').value='';$('expenseNote').value='';renderExpenses();renderReports();}
+function renderExpenses(){$('expenseHistory').innerHTML=data.expenses.length?`<table><thead><tr><th>Expense</th><th>Date</th><th>Amount</th></tr></thead><tbody>${data.expenses.map(e=>`<tr><td>${esc(e.name)}<br><span class="muted">${esc(e.business)}</span></td><td>${e.date}</td><td>${money(e.amount)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No expenses yet</div>';}
+function renderReports(){let p=$('reportPeriod').value||'today',match=d=>p==='all'||(p==='today'?d===today():d.slice(0,7)===today().slice(0,7)),bills=data.bills.filter(b=>match(b.date)),ex=data.expenses.filter(e=>match(e.date)),sales=bills.reduce((a,b)=>a+b.total,0),expenses=ex.reduce((a,e)=>a+e.amount,0);$('rSales').textContent=money(sales);$('rExpenses').textContent=money(expenses);$('rNet').textContent=money(sales-expenses);$('rBills').textContent=bills.length;$('businessReport').innerHTML=data.businesses.map(n=>{let sum=bills.filter(b=>b.business===n).reduce((a,b)=>a+b.total,0);return `<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span>${esc(n)}</span><b>${money(sum)}</b></div>`}).join('');}
+function loadSettings(){let s=data.settings;$('shopName').value=s.shopName||'';$('shopDetails').value=s.details||'';$('receiptFooter').value=s.footer||'';$('logoPreview').src=s.logo||'';}
+function saveSettings(){data.settings.shopName=$('shopName').value.trim()||'BILLING BY MUK';data.settings.details=$('shopDetails').value;data.settings.footer=$('receiptFooter').value;persist();alert('Settings saved.');}
+function preview(){let sample={id:'MUK-SAMPLE',date:today(),time:'10:30 AM',business:$('businessSelect').value,employee:$('employee').value||'Staff',payment:$('payment').value,items:cart.length?cart:[{name:'Sample Item',qty:2,rate:100}],subtotal:cart.length?cart.reduce((a,x)=>a+x.qty*x.rate,0):200,discount:Number($('discount').value)||0,total:cart.length?Math.max(0,cart.reduce((a,x)=>a+x.qty*x.rate,0)-(Number($('discount').value)||0)):200};$('printArea').innerHTML=receiptHTML(sample);$('printArea').style.display='block';$('printArea').style.maxWidth='320px';$('printArea').style.margin='10px auto';$('printArea').style.background='#fff';$('printArea').style.padding='12px';}
+function switchTab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===t));if(t==='reports')renderReports();}
+document.querySelectorAll('.tab').forEach(x=>x.addEventListener('click',()=>switchTab(x.dataset.tab)));
+['qty','rate'].forEach(id=>$(id).addEventListener('input',calcLine));$('lineTotal').value='0.00';
+$('employeeNo').addEventListener('input',lookupEmployee);$('itemNo').addEventListener('input',lookupItem);$('saveEmployee').onclick=saveEmployeeMaster;$('clearEmployee').onclick=clearEmployeeForm;$('saveMasterItem').onclick=saveItemMaster;$('clearMasterItem').onclick=clearMasterItemForm;
+$('addItem').onclick=addItem;$('clearItem').onclick=()=>{$('itemNo').value='';$('itemName').value='';$('qty').value=1;$('rate').value='';calcLine();$('itemName').focus();};
+['itemNo','qty','rate'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(id==='itemNo')$('qty').focus();else if(id==='qty')$('rate').focus();else addItem();}}));
+$('discount').oninput=totals;$('saveBill').onclick=()=>saveBill(false);$('savePrint').onclick=()=>saveBill(true);$('resetBill').onclick=reset;
+$('billSearch').oninput=renderHistory;$('billDateFilter').onchange=renderHistory;$('addExpense').onclick=addExpense;$('reportPeriod').onchange=renderReports;
+$('saveSettings').onclick=saveSettings;$('previewReceipt').onclick=preview;
+$('logoFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{data.settings.logo=r.result;$('logoPreview').src=r.result;persist();};r.readAsDataURL(f);};
+$('addBusiness').onclick=()=>{let n=$('newBusiness').value.trim();if(!n)return;if(data.businesses.some(x=>x.toLowerCase()===n.toLowerCase()))return alert('Business already exists.');data.businesses.push(n);$('newBusiness').value='';persist();fillBusinesses();};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='billing-by-muk-backup.json';a.click();URL.revokeObjectURL(a.href);};
+$('importData').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.bills||!x.expenses||!x.businesses)throw 0;data=x;persist();location.reload();}catch(_){alert('Invalid backup file.');}};r.readAsText(f);};
+$('todayLabel').textContent=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});$('expenseDate').value=today();fillBusinesses();loadSettings();renderMasters();renderCart();renderHistory();renderExpenses();renderReports();
+window.getMukData=()=>data;
+window.setMukData=(next)=>{data=next;localStorage.setItem('mukBillingData',JSON.stringify(data));fillBusinesses();loadSettings();renderMasters();renderCart();renderHistory();renderExpenses();renderReports();};
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const firebaseConfig = {apiKey:"AIzaSyCnYgug7g--aEQL8N8YjeQe4fu0qEPk_js",authDomain:"billing-by-muk.firebaseapp.com",projectId:"billing-by-muk",storageBucket:"billing-by-muk.firebasestorage.app",messagingSenderId:"284818609851",appId:"1:284818609851:web:0fe82ae819510a9dfebb9e"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let cloudUser=null,syncTimer=null,applyingCloud=false;
+const statusEl=document.getElementById('cloudStatus');
+function status(s){if(statusEl)statusEl.textContent=s;}
+async function syncNow(){if(!cloudUser||applyingCloud)return;clearTimeout(syncTimer);try{await setDoc(doc(db,'users',cloudUser.uid,'backups','main'),{appData:window.getMukData(),updatedAt:serverTimestamp()});status('☁️ Cloud synced • '+new Date().toLocaleTimeString('en-IN'));}catch(e){console.error(e);status('Sync error: '+(e.code||e.message)+'. Firestore enable/rules check karein.');}}
+window.queueCloudSync=()=>{if(!cloudUser||applyingCloud)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,800);};
+async function connectAndSync(user){if(cloudUser?.uid===user.uid)return;cloudUser=user;document.getElementById('cloudLogout').style.display='inline-block';document.getElementById('cloudLogin').style.display='none';document.getElementById('cloudRegister').style.display='none';status('Cloud data check ho raha hai...');try{const ref=doc(db,'users',user.uid,'backups','main'),snap=await getDoc(ref);if(snap.exists()&&snap.data().appData){applyingCloud=true;window.setMukData(snap.data().appData);applyingCloud=false;status('☁️ Cloud data load ho gaya. Is device par sync active hai.');}else{await syncNow();status('☁️ Is account ka pehla backup cloud par save ho gaya.');}}catch(e){applyingCloud=false;console.error(e);status('Cloud connect nahi hua: '+(e.code||e.message)+'. Firestore enable/rules check karein.');}}
+document.getElementById('cloudRegister').onclick=async()=>{const email=document.getElementById('cloudEmail').value.trim(),password=document.getElementById('cloudPassword').value;if(!email||password.length<6)return alert('Valid email aur kam se kam 6 character ka password dalein.');try{const c=await createUserWithEmailAndPassword(auth,email,password);await connectAndSync(c.user);}catch(e){alert('Account create nahi hua: '+e.message);}};
+document.getElementById('cloudLogin').onclick=async()=>{const email=document.getElementById('cloudEmail').value.trim(),password=document.getElementById('cloudPassword').value;if(!email||!password)return alert('Email aur password dalein.');try{const c=await signInWithEmailAndPassword(auth,email,password);await connectAndSync(c.user);}catch(e){alert('Login nahi hua: '+e.message);}};
+document.getElementById('cloudLogout').onclick=async()=>{await signOut(auth);cloudUser=null;document.getElementById('cloudLogout').style.display='none';document.getElementById('cloudLogin').style.display='inline-block';document.getElementById('cloudRegister').style.display='inline-block';status('Logged out. Local device data abhi bhi saved hai.');};
+onAuthStateChanged(auth,u=>{if(u)connectAndSync(u);});
+</script>
+</body></html>
