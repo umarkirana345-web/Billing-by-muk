@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111827">
-<title>BILLING BY MUK | Billing & POS</title>
+<title>BILLING BY MUK</title>
 <style>
 :root{--bg:#f3f5f9;--card:#fff;--ink:#172033;--muted:#687386;--line:#e4e8ef;--brand:#172554;--accent:#2563eb;--good:#15803d;--danger:#b91c1c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -42,69 +42,18 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px sol
  #printArea hr{border:0;border-top:1px dashed #000}
 }
 #printArea{display:none}
-/* BILLING BY MUK responsive desktop edition */
-.desktop-sidebar{display:none}
-@media(min-width:1000px){
- body{background:#eef2f7}
- header{padding:13px 24px}
- .head{max-width:1500px}
- .brand{font-size:21px;letter-spacing:.8px}
- .sub{font-size:12px}
- main{max-width:1500px;padding:16px 22px 36px}
- .tabs{top:65px;justify-content:center;gap:5px;padding:8px 12px 14px;background:#eef2f7}
- .tab{border-radius:7px;padding:10px 16px;background:#263247;color:#e5e7eb;border-color:#263247;font-size:13px}
- .tab.active{background:#1686c8;border-color:#1686c8;color:white}
- .desktop-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
- .desktop-sidebar{display:block;background:#fff;border:1px solid #dfe6ef;border-radius:13px;padding:14px;position:sticky;top:125px;max-height:calc(100vh - 145px);overflow:auto}
- .side-title{font-size:11px;font-weight:800;color:#718096;text-transform:uppercase;letter-spacing:.08em;margin:4px 8px 10px}
- .side-link{display:block;width:100%;text-align:left;border:0;border-radius:8px;background:#eef6fb;color:#24506c;padding:11px 12px;margin:6px 0;font-weight:700;cursor:pointer}
- .side-link.active,.side-link:hover{background:#1686c8;color:white}
- .side-bill{display:block;width:100%;text-align:left;border:1px solid #d9eaf5;border-radius:7px;background:#f4fbff;color:#27536d;padding:8px 9px;margin:6px 0;font-size:12px;cursor:pointer}
- .side-bill b{display:block}
- .workspace{min-width:0}
- .card{border-radius:12px;padding:18px;margin-bottom:15px;box-shadow:0 2px 7px #0f172a0a}
- #billing{display:grid;grid-template-columns:minmax(340px,.85fr) minmax(500px,1.4fr);gap:15px;align-items:start}
- #billing>.card{margin:0;min-width:0}
- #billing>.card:first-child{position:sticky;top:130px}
- #billing>.card:nth-child(2){min-height:530px}
- #billing>.card:first-child .row{grid-template-columns:1fr 1fr}
- #billing>.card:first-child .three{grid-template-columns:repeat(3,minmax(0,1fr))}
- #billing>.card:nth-child(2) table{font-size:14px}
- #billing>.card:nth-child(2) th{background:#e2f3fb;color:#24506c;padding:12px 9px}
- #billing>.card:nth-child(2) td{padding:12px 9px}
- .totalbox{background:#e7f5fc;border-color:#b7e2f5}
- .amount{color:#0879b6}
- .statgrid{grid-template-columns:repeat(4,1fr)}
- #history,#expenses,#reports,#settings,#admin{max-width:1180px;margin:auto}
- #history .card,#expenses .card,#reports .card,#settings .card,#admin .card{padding:20px}
- footer{position:static;margin-top:12px}
-}
-@media(min-width:1000px) and (max-width:1200px){.desktop-layout{grid-template-columns:185px minmax(0,1fr)}#billing{grid-template-columns:minmax(290px,.8fr) minmax(420px,1.2fr)}main{padding-left:14px;padding-right:14px}}
-@media(max-width:999px){.desktop-sidebar{display:none}.desktop-layout{display:block}.workspace{display:block}}
 </style>
 </head>
 <body>
 <header><div class="head"><div><div class="brand">BILLING BY MUK</div><div class="sub">80mm Thermal Billing • Multiple Businesses</div></div><div class="sub" id="todayLabel"></div></div></header>
 <main>
 <nav class="tabs no-print">
-<button class="tab active" data-tab="billing">Billing</button><button class="tab" data-tab="expenses">Expenses</button><button class="tab" data-tab="reports">Reports</button><button class="tab" data-tab="admin" data-target="itemMasterCard">Inventory</button><button class="tab" data-tab="admin" data-target="employeeMasterCard">Employees</button><button class="tab" data-tab="settings">Settings</button><button class="tab" data-tab="help">Help</button><button class="tab" data-tab="admin">Admin</button><button class="tab" data-tab="history">Bills</button>
+<button class="tab active" data-tab="billing">New Bill</button><button class="tab" data-tab="history">Bills</button><button class="tab" data-tab="expenses">Expenses</button><button class="tab" data-tab="reports">Reports</button><button class="tab" data-tab="settings">Settings</button><button class="tab" data-tab="admin">Admin</button>
 </nav>
-<div class="desktop-layout">
-<aside class="desktop-sidebar">
-<div class="side-title">Quick Dashboard</div>
-<button class="side-link active" data-side-tab="billing">＋ New Billing</button>
-<button class="side-link" data-side-tab="reports">Dashboard 1 · Sales</button>
-<button class="side-link" data-side-tab="expenses">Dashboard 2 · Expenses</button>
-<button class="side-link" data-side-tab="admin" data-target="itemMasterCard">Dashboard 3 · Items</button>
-<button class="side-link" data-side-tab="admin" data-target="employeeMasterCard">Dashboard 4 · Staff</button>
-<button class="side-link" data-side-tab="history">Dashboard 5 · Bills</button>
-<div class="side-title" style="margin-top:22px">Recent Bills</div>
-<div id="sidebarRecentBills"><div class="muted">Recent bills yahan dikhenge.</div></div>
-</aside>
-<div class="workspace">
+
 <section class="panel active" id="billing">
 <div class="card">
-<h2>Create New Bill</h2><div class="hint" style="margin:-5px 0 12px">Fast counter billing · 80mm thermal receipt</div>
+<h2>Create New Bill</h2>
 <div class="row">
 <div class="field"><label>Business / Shop</label><select id="businessSelect"></select></div>
 <div class="field"><label>Employee Number</label><input id="employeeNo" type="number" min="1" inputmode="numeric" placeholder="e.g. 1"><div class="hint" id="employeeLookup">Employee name will appear here</div><input id="employee" type="hidden"></div>
@@ -113,7 +62,7 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px sol
 <h3>Add Item</h3>
 <div class="row"><div class="field"><label>Item Number</label><input id="itemNo" type="number" min="1" inputmode="numeric" placeholder="e.g. 1"></div><div class="field"><label>Item Name (auto)</label><input id="itemName" placeholder="Number enter karein" autocomplete="off" readonly></div></div>
 <div class="three">
-<div class="field"><label>Quantity</label><input id="qty" type="number" min="0.01" step="any" value="1"></div>
+<div class="field"><label>Quantity</label><input id="qty" type="number" min="0" step="any" value="0"></div>
 <div class="field"><label>Rate (₹)</label><input id="rate" type="number" min="0" step="0.01" placeholder="0.00"></div>
 <div class="field"><label>Amount (₹)</label><input id="lineTotal" value="0.00" readonly></div>
 </div>
@@ -156,69 +105,6 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px sol
 
 <section class="panel" id="settings">
 <div class="card"><h2>Receipt & Business Settings</h2>
-<div class="field"><label>Receipt par Business Name</label><input id="shopName" value="BILLING BY MUK"></div>
-<div class="field"><label>Address / Phone / GSTIN (optional)</label><textarea id="shopDetails" rows="3" placeholder="Address&#10;Phone&#10;GSTIN"></textarea></div>
-<div class="field"><label>Logo Upload</label><input type="file" id="logoFile" accept="image/*"></div><img id="logoPreview" class="logo-preview" alt="Logo preview">
-<div class="field" style="margin-top:12px"><label>Receipt Footer / Custom Message</label><textarea id="receiptFooter" rows="2" placeholder="Thank you! Visit again."></textarea></div>
-<div class="actions"><button class="btn primary" id="saveSettings">Save Receipt Settings</button><button class="btn" id="previewReceipt">Preview Receipt</button></div>
-</div>
-<div class="card"><h3>Multiple Businesses</h3><div class="field"><label>Add Business / Shop Name</label><input id="newBusiness" placeholder="Enter another business name"></div><button class="btn primary" id="addBusiness">Add Business</button><div id="businessList" style="margin-top:12px"></div></div>
-
-<div class="card" id="cloudCard">
-<h3>☁️ Cloud Backup & PC-Mobile Sync</h3>
-<p class="hint">Same email aur password se PC aur mobile dono par login karein. Data automatically online save aur sync hoga.</p>
-<div class="field"><label>Email</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="your@email.com"></div>
-<div class="field"><label>Password</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
-<div class="actions"><button class="btn primary" id="cloudRegister">Create Account</button><button class="btn" id="cloudLogin">Login & Sync</button><button class="btn red" id="cloudLogout" style="display:none">Logout</button></div>
-<p class="hint" id="cloudStatus">Cloud not connected. Login karne ke baad cloud sync shuru hoga.</p>
-</div>
-
-<div class="card"><h3>Data Backup</h3><div class="actions"><button class="btn" id="exportData">Download Backup (JSON)</button><label class="btn" style="display:inline-flex;align-items:center">Restore Backup<input id="importData" type="file" accept=".json,application/json" style="display:none"></label></div><p class="hint">Local backup ke saath cloud sync bhi use karein. Browser data clear hone par cloud se restore kar sakte hain.</p></div>
-</section>
-
-<section class="panel" id="admin">
-<div class="card">
-<h2>Admin Panel</h2>
-<p class="muted">Yahan employee aur item master save, edit aur delete kar sakte hain. Billing mein sirf number enter karne par naam automatic aayega.</p>
-</div>
-<div class="card" id="employeeMasterCard">
-<h3>Employee Master</h3>
-<div class="row">
-<div class="field"><label>Employee Number</label><input id="adminEmpNo" type="number" min="1" placeholder="e.g. 1"></div>
-<div class="field"><label>Employee Name</label><input id="adminEmpName" placeholder="e.g. Jabir"></div>
-</div>
-<div class="actions"><button class="btn primary" id="saveEmployee">Add Employee</button><button class="btn" id="clearEmployee">Clear</button></div>
-<div id="employeeMasterList" style="margin-top:12px"></div>
-</div>
-<div class="card" id="itemMasterCard">
-<h3>Item Master</h3>
-<div class="row">
-<div class="field"><label>Item Number</label><input id="adminItemNo" type="number" min="1" placeholder="e.g. 1"></div>
-<div class="field"><label>Item Name</label><input id="adminItemName" placeholder="e.g. Suiting fabric"></div>
-</div>
-<div class="field"><label>Default Rate (₹) (optional)</label><input id="adminItemRate" type="number" min="0" step="0.01" placeholder="Rate optional"></div>
-<div class="actions"><button class="btn primary" id="saveMasterItem">Add Item</button><button class="btn" id="clearMasterItem">Clear</button></div>
-<div id="itemMasterList" style="margin-top:12px"></div>
-</div>
-</section>
-
-<section class="panel" id="help">
-<div class="card"><h2>Help & Support</h2><p>Billing ke liye item number select karein, quantity aur rate dalein, phir Add Item dabayein. Bill complete hone par Save Bill ya Save & Print Bill use karein.</p><p class="muted">Data ko cloud par sync rakhne ke liye Settings mein apne account se login rakhein. Password kisi ke saath share na karein.</p><p><b>BILLING BY MUK</b> · Version 2.0 UI</p></div>
-</section>
-</div>
-</div>
-</main>
-<div id="printArea"></div>
-<footer>BILLING BY MUK · Version 2.0 · Cloud sync available when logged in</footer>
-<script>
-const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}), today=()=>new Date().toISOString().slice(0,10);
-let data=JSON.parse(localStorage.getItem('mukBillingData')||'null')||{bills:[],expenses:[],businesses:['Main Business'],employees:[{no:1,name:'Jabir'},{no:2,name:'Shakur'}],items:[{no:1,name:'Suiting fabric',rate:''},{no:2,name:'Shirting',rate:''}],settings:{shopName:'BILLING BY MUK',details:'',footer:'Thank you! Visit again.',logo:''}};
-data.employees=data.employees||[{no:1,name:'Jabir'},{no:2,name:'Shakur'}];data.items=data.items||[{no:1,name:'Suiting fabric',rate:''},{no:2,name:'Shirting',rate:''}];
-let cart=[], editingEmployeeNo=null, editingItemNo=null;
-function persist(){localStorage.setItem('mukBillingData',JSON.stringify(data));if(window.queueCloudSync)window.queueCloudSync();}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function fillBusinesses(){['businessSelect','expenseBusiness'].forEach(id=>{let el=$(id),old=el.value;el.innerHTML=data.businesses.map(b=>`<option>${esc(b)}</option>`).join('');if(data.businesses.includes(old))el.value=old;});$('businessList').innerHTML=data.businesses.map((b,i)=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid var(--line)">${esc(b)} ${i?`<button class="btn small red" onclick="removeBusiness(${i})">Remove</button>`:''}</div>`).join('');}
-function removeBusiness(i){if(data.businesses.length<=1)return alert('Kam se kam ek busineings</h2>
 <div class="field"><label>Receipt par Business Name</label><input id="shopName" value="BILLING BY MUK"></div>
 <div class="field"><label>Address / Phone / GSTIN (optional)</label><textarea id="shopDetails" rows="3" placeholder="Address&#10;Phone&#10;GSTIN"></textarea></div>
 <div class="field"><label>Logo Upload</label><input type="file" id="logoFile" accept="image/*"></div><img id="logoPreview" class="logo-preview" alt="Logo preview">
@@ -297,8 +183,8 @@ function calcLine(){ $('lineTotal').value=(Math.max(0,Number($('qty').value)||0)
 function totals(){let sum=cart.reduce((a,x)=>a+x.qty*x.rate,0),disc=Math.max(0,Number($('discount').value)||0),fin=Math.max(0,sum-disc);$('grandTotal').textContent=money(sum);$('finalTotal').value=fin.toFixed(2);$('itemCount').textContent=cart.length+' items';}
 function renderCart(){let body=$('billRows');if(!cart.length)body.innerHTML='<tr><td colspan="5" class="empty">Abhi koi item add nahi hua</td></tr>';else body.innerHTML=cart.map((x,i)=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${money(x.rate)}</td><td>${money(x.qty*x.rate)}</td><td><button class="btn small red" onclick="removeItem(${i})">×</button></td></tr>`).join('');totals();}
 function removeItem(i){cart.splice(i,1);renderCart();}
-function addItem(){let name=$('itemName').value.trim(),qty=Number($('qty').value),rate=Number($('rate').value);if(!name)return alert('Item name likhein.');if(!(qty>0))return alert('Quantity 0 se zyada honi chahiye.');if(!(rate>=0))return alert('Valid rate likhein.');cart.push({name,qty,rate});$('itemNo').value='';$('itemName').value='';$('qty').value='1';$('rate').value='';calcLine();renderCart();$('itemNo').focus();}
-function reset(){if(cart.length&&!confirm('Current bill clear karein?'))return;cart=[];$('employee').value='';$('employeeNo').value='';$('employeeLookup').textContent='Employee name will appear here';$('discount').value='0';$('payment').value='Cash';$('itemNo').value='';$('itemName').value='';$('qty').value='1';$('rate').value='';renderCart();}
+function addItem(){let name=$('itemName').value.trim(),qty=Number($('qty').value),rate=Number($('rate').value);if(!name)return alert('Item name likhein.');if(!(qty>0))return alert('Quantity 0 se zyada honi chahiye.');if(!(rate>=0))return alert('Valid rate likhein.');cart.push({name,qty,rate});$('itemNo').value='';$('itemName').value='';$('qty').value='0';$('rate').value='';calcLine();renderCart();$('itemNo').focus();}
+function reset(){if(cart.length&&!confirm('Current bill clear karein?'))return;cart=[];$('employee').value='';$('employeeNo').value='';$('employeeLookup').textContent='Employee name will appear here';$('discount').value='0';$('payment').value='Cash';$('itemNo').value='';$('itemName').value='';$('qty').value='0';$('rate').value='';renderCart();}
 function receiptHTML(b){let s=data.settings,logo=s.logo?`<img src="${s.logo}" style="max-width:55px;max-height:55px;display:block;margin:0 auto 5px">`:'';return `<div class="center">${logo}<h2>${esc(s.shopName||'BILLING BY MUK')}</h2>${esc(s.details||'').replace(/\n/g,'<br>')}<hr><div>Bill: ${esc(b.id)}<br>Date: ${esc(b.date)} ${esc(b.time||'')}<br>Business: ${esc(b.business)}<br>Employee: ${esc(b.employee||'-')}</div></div><hr><table><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Total</th></tr></thead><tbody>${b.items.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.qty}</td><td>${Number(x.rate).toFixed(2)}</td><td>${(x.qty*x.rate).toFixed(2)}</td></tr>`).join('')}</tbody></table><hr><div style="text-align:right">Subtotal: ${money(b.subtotal)}<br>Discount: ${money(b.discount)}<br><b>GRAND TOTAL: ${money(b.total)}</b></div><hr><div style="text-align:right">Payment Mode: ${esc(b.payment)}</div><hr><div class="center">${esc(s.footer||'')}</div>`;}
 function saveBill(print){if(!cart.length)return alert('Pehle bill mein item add karein.');let subtotal=cart.reduce((a,x)=>a+x.qty*x.rate,0),discount=Math.max(0,Number($('discount').value)||0);let d=new Date(),bill={id:'MUK-'+d.getTime().toString().slice(-8),date:today(),time:d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),business:$('businessSelect').value,employee:$('employee').value.trim(),payment:$('payment').value,items:cart.map(x=>({...x})),subtotal,discount,total:Math.max(0,subtotal-discount)};data.bills.unshift(bill);persist();if(print){printBill(bill);reset();}else{alert('Bill save ho gaya: '+bill.id);reset();}renderHistory();renderReports();}
 function printBill(b){$('printArea').innerHTML=receiptHTML(b);document.body.classList.add('printing');window.print();document.body.classList.remove('printing');}
@@ -314,7 +200,7 @@ function switchTab(t){document.querySelectorAll('.tab').forEach(x=>x.classList.t
 document.querySelectorAll('.tab').forEach(x=>x.addEventListener('click',()=>switchTab(x.dataset.tab)));
 ['qty','rate'].forEach(id=>$(id).addEventListener('input',calcLine));$('lineTotal').value='0.00';
 $('employeeNo').addEventListener('input',lookupEmployee);$('itemNo').addEventListener('input',lookupItem);$('saveEmployee').onclick=saveEmployeeMaster;$('clearEmployee').onclick=clearEmployeeForm;$('saveMasterItem').onclick=saveItemMaster;$('clearMasterItem').onclick=clearMasterItemForm;
-$('addItem').onclick=addItem;$('clearItem').onclick=()=>{$('itemNo').value='';$('itemName').value='';$('qty').value=1;$('rate').value='';calcLine();$('itemName').focus();};
+$('addItem').onclick=addItem;$('clearItem').onclick=()=>{$('itemNo').value='';$('itemName').value='';$('qty').value=0;$('rate').value='';calcLine();$('itemName').focus();};
 ['itemNo','qty','rate'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(id==='itemNo')$('qty').focus();else if(id==='qty')$('rate').focus();else addItem();}}));
 $('discount').oninput=totals;$('saveBill').onclick=()=>saveBill(false);$('savePrint').onclick=()=>saveBill(true);$('resetBill').onclick=reset;
 $('billSearch').oninput=renderHistory;$('billDateFilter').onchange=renderHistory;$('addExpense').onclick=addExpense;$('reportPeriod').onchange=renderReports;
